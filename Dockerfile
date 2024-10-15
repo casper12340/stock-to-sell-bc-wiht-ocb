@@ -6,17 +6,16 @@ ENV PYTHONUNBUFFERED True
 # Define the app directory
 ENV APP_HOME /app
 
-# Install pyodbc drivers
-RUN apt-get update && apt-get -y install curl g++ unixodbc-dev
-RUN apt-get --allow-releaseinfo-change update
-RUN apt-get update && apt-get install -y apt-utils apt-transport-https unixodbc unixodbc-dev
-RUN curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add -
-RUN curl https://packages.microsoft.com/config/debian/9/prod.list > /etc/apt/sources.list.d/mssql-release.list
-RUN apt-get update
-RUN ACCEPT_EULA=Y apt-get install -y msodbcsql18
-RUN ACCEPT_EULA=Y apt-get install -y mssql-tools
-RUN echo 'export PATH="$PATH:/opt/mssql-tools/bin"' >> ~/.bash_profile
-RUN echo 'export PATH="$PATH:/opt/mssql-tools/bin"' >> ~/.bashrc
+# Install ODBC driver
+# https://stackoverflow.com/questions/78006555/microsoft-odbc-driver-18-for-python-docker-image-arm-device-build-error
+RUN apt update
+RUN apt-get install -y gcc libc-dev g++ libffi-dev libxml2 unixodbc-dev unixodbc
+
+RUN curl https://packages.microsoft.com/keys/microsoft.asc | tee /etc/apt/trusted.gpg.d/microsoft.asc \
+    && echo "deb [arch=amd64,arm64,armhf] https://packages.microsoft.com/debian/12/prod bookworm main" | tee /etc/apt/sources.list.d/mssql-release.list \
+    && apt-get update \
+    && ACCEPT_EULA=Y apt-get install -y msodbcsql18 \
+    && echo 'export PATH="$PATH:/opt/mssql-tools18/bin"' >> ~/.bashrc
 
 # Copy local code to the app directory
 WORKDIR $APP_HOME
