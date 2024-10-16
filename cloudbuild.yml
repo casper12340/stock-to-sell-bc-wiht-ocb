@@ -36,11 +36,11 @@ steps:
       # If this restriction is not required, then comment or remove the next 2 lines.
       - '--ingress'
       - 'internal'
-      # Setup a VPC Connetor for accessing protected resources like the Business Central database.
+      # Setup a VPC Connector for accessing protected resources like the Business Central database.
       # Comment or remove the next 4 lines if this project does not require a VPC connector.
       # Note that this might require setting up additional permissions, depending on the Google Cloud Project this services belongs to.
       - '--vpc-connector'
-      - 'projects/mj-shared/locations/europe-west4/connectors/${_PROJECT}'
+      - 'projects/mj-example-project/locations/europe-west4/connectors/example-connector'
       - '--vpc-egress'
       - 'all-traffic'
 
