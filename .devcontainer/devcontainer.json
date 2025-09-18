@@ -22,10 +22,8 @@
 		"SHELL": "/bin/bash"
 	},
 	"mounts": [
-		// Mount GCloud credentials into the container
-		// https://cloud.google.com/docs/authentication/application-default-credentials#personal
-		// "source=${localEnv:HOME}/gcloud,target=/home/vscode/.config/gcloud,type=bind,consistency=cached", // <-- Use this for windows.
-		"source=${localEnv:HOME}/.config/gcloud,target=/home/vscode/.config/gcloud,type=bind,consistency=cached", // <-- Use this for Ubuntu/WSL,
-		"source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,consistency=cached"
+	"source=${localEnv:HOME}/.config/gcloud,target=/home/vscode/.config/gcloud,type=bind,consistency=cached",
+	"source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,consistency=cached"
 	]
+
 }
